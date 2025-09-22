@@ -1,7 +1,6 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import React, { useEffect, useRef } from "react";
-import { Animated, Dimensions, StyleSheet, Text } from "react-native";
+import { Animated, Dimensions, StyleSheet, Text, View } from "react-native"; // Add View here
 import Svg, { Circle, G, Path } from "react-native-svg";
 
 const { width } = Dimensions.get("window");
@@ -33,12 +32,7 @@ export default function SplashScreen() {
   }, []);
 
   return (
-    <LinearGradient
-      colors={["#E6F0FF", "#B3D1FF", "#80B3FF"]}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={styles.container}
-    >
+    <View style={[styles.container, { backgroundColor: '#FFFFFF' }]}>
       <Animated.View style={[styles.svgWrapper, { transform: [{ scale: pulse }] }]}>
         <Svg width={220} height={220} viewBox="0 0 200 200">
           <G>
@@ -79,7 +73,7 @@ export default function SplashScreen() {
           Manage patient data easily, securely, and seamlessly.
         </Text>
       </Animated.View>
-    </LinearGradient>
+    </View>
   );
 }
 
