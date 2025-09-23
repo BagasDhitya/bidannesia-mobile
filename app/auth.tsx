@@ -1,3 +1,4 @@
+import { saveToken } from "@/lib/storage/asyncStorage";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -10,7 +11,7 @@ import {
     TouchableOpacity,
     View,
 } from "react-native";
-import { supabase } from "../lib/supabase";
+import { supabase } from "../lib/api/supabase";
 
 export default function AuthScreen() {
     const router = useRouter();
@@ -29,13 +30,17 @@ export default function AuthScreen() {
 
         try {
             if (isLogin) {
-                // Login
                 const { data, error } = await supabase.auth.signInWithPassword({
                     email: form.email,
                     password: form.password,
                 });
 
                 if (error) throw error;
+
+                if (data.session?.access_token) {
+                    await saveToken(data.session.access_token);
+                }
+
                 router.replace("/dashboard");
             } else {
                 const { data, error } = await supabase.auth.signUp({
@@ -44,6 +49,10 @@ export default function AuthScreen() {
                 });
 
                 if (error) throw error;
+
+                if (data.session?.access_token) {
+                    await saveToken(data.session.access_token);
+                }
 
                 const user = data.user;
                 if (user) {
@@ -56,9 +65,7 @@ export default function AuthScreen() {
                     if (upsertError) throw upsertError;
                 }
 
-                router.replace({
-                    pathname: "/dashboard",
-                });
+                router.replace("/dashboard");
             }
         } catch (err: any) {
             setError(err.message || "Terjadi kesalahan tak terduga");
