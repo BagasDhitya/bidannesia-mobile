@@ -6,7 +6,7 @@ import {
     TouchableOpacity,
     View,
 } from "react-native";
-import { MidwiferyRecord } from "../lib/interfaces/midwifery";
+import { MidwiferyRecordSummary } from "../lib/interfaces/midwifery";
 import { dashboardStyles as styles } from "../lib/styles/dashboardStyle";
 
 interface RecordFormModalProps {
@@ -15,7 +15,7 @@ interface RecordFormModalProps {
     setForm: (updater: (prev: any) => any) => void;
     onClose: () => void;
     onSave: () => void;
-    editingRecord: MidwiferyRecord | null;
+    editingRecord: MidwiferyRecordSummary | null;
 }
 
 export default function RecordFormModal({

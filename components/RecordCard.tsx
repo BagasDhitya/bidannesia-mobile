@@ -1,12 +1,12 @@
 import { Pencil, Trash2 } from "lucide-react-native";
 import { Text, TouchableOpacity, View } from "react-native";
 import { formatDate } from "../lib/helpers/formatDate";
-import { MidwiferyRecord } from "../lib/interfaces/midwifery";
+import { MidwiferyRecordSummary } from "../lib/interfaces/midwifery";
 import { dashboardStyles as styles } from "../lib/styles/dashboardStyle";
 
 interface RecordCardProps {
-    record: MidwiferyRecord;
-    onEdit: (record: MidwiferyRecord) => void;
+    record: MidwiferyRecordSummary;
+    onEdit: (record: MidwiferyRecordSummary) => void;
     onDelete: (id: string, patientName: string) => void;
     onPress: (id: string) => void;
 }

@@ -1,9 +1,9 @@
 import { supabase } from "@/lib/api/supabase";
 import { useEffect, useState } from "react";
-import { MidwiferyRecord } from "../lib/interfaces/midwifery";
+import { MidwiferyRecordSummary } from "../lib/interfaces/midwifery";
 
 export function useMidwiferyRecords() {
-    const [records, setRecords] = useState<MidwiferyRecord[]>([]);
+    const [records, setRecords] = useState<MidwiferyRecordSummary[]>([]);
     const [loading, setLoading] = useState(true);
 
     const fetchRecords = async () => {
